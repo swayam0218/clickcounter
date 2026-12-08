@@ -1,15 +1,108 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Click Counter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 40px 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      width: 320px;
+    }
+
+    h1 {
+      font-size: 20px;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+
+    #num {
+      font-size: 64px;
+      font-weight: bold;
+      color: #1e293b;
+      margin: 16px 0 28px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .btn-add {
+      background: #2563eb;
+      color: white;
+      flex: 1;
+    }
+
+    .btn-sub {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-reset {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+  </style>
 </head>
-<body style="font-family: sans-serif; text-align: center; margin-top: 80px;">
-  <h1>Count: <span id="num">0</span></h1>
-  <button onclick="count++; num.innerText = count;">Click Me</button>
-  <button onclick="count = 0; num.innerText = 0;">Reset</button>
+<body>
+  <div class="card">
+    <h1>Click Counter</h1>
+    <div id="num">0</div>
+    <div class="buttons">
+      <button class="btn-sub" onclick="update(-1)">-1</button>
+      <button class="btn-add" onclick="update(1)">+1</button>
+      <button class="btn-reset" onclick="resetCount()">Reset</button>
+    </div>
+  </div>
 
   <script>
     let count = 0;
+    const display = document.getElementById('num');
+
+    function update(val) {
+      count += val;
+      display.innerText = count;
+    }
+
+    function resetCount() {
+      count = 0;
+      display.innerText = count;
+    }
   </script>
 </body>
 </html>
