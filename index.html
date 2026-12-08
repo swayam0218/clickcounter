@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Click Counter</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; margin-top: 80px;">
+  <h1>Count: <span id="num">0</span></h1>
+  <button onclick="count++; num.innerText = count;">Click Me</button>
+  <button onclick="count = 0; num.innerText = 0;">Reset</button>
+
+  <script>
+    let count = 0;
+  </script>
+</body>
+</html>
